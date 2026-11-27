@@ -34,8 +34,8 @@ layout: default
 
     <aside class="journal-sidebar">
       <div class="journal-header">
-        <h2 class="section-title">Recent Journal Entries</h2>
-        <button class="jump-to-posts" onclick="document.querySelector('.latest-posts').scrollIntoView({behavior: 'smooth'})">Jump to Posts</button>
+        <h2 class="section-title">Journal</h2>
+        <a href="{{ '/archive/#journal' | relative_url }}" class="journal-see-all">See all &rarr;</a>
       </div>
       
       <div class="journal-feed">
@@ -44,9 +44,12 @@ layout: default
           <article class="journal-card">
             <div class="journal-card-content">
               <div class="journal-card-meta">
-                <time datetime="{{ journal.date | date_to_xmlschema }}" class="journal-date">
-                  {{ journal.date | date: "%B %d, %Y" }} at {{ journal.date | date: "%l:%M %p" | strip }}
-                </time>
+                {% comment %} The timestamp is the entry's permalink; on phones it stretches to cover the whole card {% endcomment %}
+                <a href="{{ journal.url | relative_url }}" class="journal-permalink">
+                  <time datetime="{{ journal.date | date_to_xmlschema }}" class="journal-date">
+                    {{ journal.date | date: "%B %d, %Y" }} at {{ journal.date | date: "%l:%M %p" | strip }}
+                  </time>
+                </a>
               </div>
               
               <div class="journal-card-excerpt">
@@ -70,7 +73,7 @@ layout: default
       </div>
       
       <div class="see-more">
-        <a href="{{ '/archive/#journal' | relative_url }}" class="btn">Read All</a>
+        <a href="{{ '/archive/#journal' | relative_url }}" class="btn">Read More</a>
       </div>
     </aside>
   </div>

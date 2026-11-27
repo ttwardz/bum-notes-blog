@@ -249,7 +249,7 @@ ol li::marker {
   padding: 1px 6px;
 }
 
-/* Journal header with jump button */
+/* Journal header: title plus a "See all" link that only shows on phones */
 .journal-header {
   display: flex;
   justify-content: space-between;
@@ -257,48 +257,145 @@ ol li::marker {
   margin-bottom: var(--space-m);
 }
 
-.jump-to-posts {
+.journal-see-all {
   display: none;
-  background-color: var(--color-primary);
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
+  flex-shrink: 0;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
-.jump-to-posts:hover {
-  background-color: var(--color-primary-dark);
+/* The timestamp is the entry's permalink */
+.journal-permalink {
+  color: inherit;
 }
 
-/* Responsive adjustments for two-column layout */
+.journal-permalink:hover {
+  color: var(--color-primary);
+}
+
+/* Phones: one compact row of journal cards, then posts, all above the fold */
 @media (max-width: 600px) {
+  .site-header {
+    padding: var(--space-m) 0;
+    margin-bottom: var(--space-m);
+  }
+
+  .site-header .container {
+    gap: var(--space-s);
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-m);
+  }
+
+  .section-title::after {
+    bottom: -6px;
+  }
+
   .home-layout {
     grid-template-columns: 1fr;
-    gap: var(--space-l);
+    gap: 1.5rem;
   }
-  
+
+  .home .post-image {
+    height: 150px;
+  }
+
   .journal-sidebar {
     position: static;
     order: -1;
+    min-width: 0; /* Without this the grid column grows to fit the whole carousel row */
+    padding: var(--space-m);
   }
-  
-  .journal-feed {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-m);
+
+  .journal-sidebar .journal-header {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: var(--space-m);
   }
-  
-  .journal-feed .journal-card:nth-child(n+5) {
+
+  .journal-sidebar .section-title {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+
+  .journal-see-all {
+    display: inline-block;
+  }
+
+  .journal-sidebar .see-more {
     display: none;
   }
-  
-  .jump-to-posts {
-    display: inline-block;
+
+  /* Horizontal carousel. The feed bleeds into the sidebar's side padding so cards
+     scroll edge to edge, and each card is narrower than the viewport so the next
+     one peeks in. */
+  .journal-feed {
+    flex-direction: row;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--space-m);
+    margin: -4px calc(-1 * var(--space-m)) -4px;
+    padding: 4px var(--space-m); /* room for the hover lift */
+    scrollbar-width: none;
+  }
+
+  .journal-feed::-webkit-scrollbar {
+    display: none;
+  }
+
+  .journal-sidebar .journal-card {
+    position: relative;
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+
+  .journal-sidebar .journal-card-content {
+    padding: 12px var(--space-m);
+  }
+
+  .journal-sidebar .journal-card-meta {
+    margin-bottom: 4px;
+  }
+
+  /* Whole card opens the entry */
+  .journal-sidebar .journal-permalink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .journal-sidebar .journal-card-excerpt a {
+    position: relative; /* links inside the excerpt stay tappable above the card link */
+  }
+
+  /* Cap every excerpt at four lines; the ellipsis says there's more */
+  .journal-sidebar .journal-card-excerpt {
+    margin-bottom: 0;
+  }
+
+  .journal-sidebar .journal-card-excerpt > :not(p:first-child) {
+    display: none;
+  }
+
+  .journal-sidebar .journal-card-excerpt p:first-child {
+    margin: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+
+  .journal-sidebar .journal-card-excerpt img {
+    display: none;
+  }
+
+  .journal-sidebar .journal-tags {
+    display: none;
   }
 }
 
@@ -873,16 +970,16 @@ th {
 .archive-journal {
   background-color: var(--color-card-background);
   border-radius: 4px;
-  padding: var(--space-s) var(--space-l);
   border-left: 3px solid var(--color-primary-light);
+}
+
+/* Compound selector so .archive-item's padding reset below doesn't strip the inset */
+.archive-item.archive-journal {
+  padding: 12px var(--space-m);
 }
 
 .archive-journal .post-date {
   font-style: italic;
-}
-
-.archive-journal .post-date, .archive-journal .post-type {
-  padding-left: 1rem;
 }
 
 .journal-excerpt {

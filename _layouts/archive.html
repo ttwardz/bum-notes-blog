@@ -41,8 +41,7 @@ layout: default
           <div class="archive-journal-content">
             <h3 class="journal-excerpt">
               <a href="{{ post.url | relative_url }}">
-                {% assign words = post.content | strip_html | truncatewords: 10 %}
-                {{ words }}...
+                {{ post.content | strip_html | truncatewords: 10, "…" }}
               </a>
             </h3>
           </div>
