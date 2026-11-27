@@ -23,6 +23,12 @@ tags: [music]
 
 ## Highlights
 
+### [Heavy Metal - Madi Diaz (feat. Lucy Dacus) (UN-unplugged)](https://music.apple.com/album/heavy-metal-feat-lucy-dacus-un-unplugged/6781282698?i=6781282721)
+
+
+### [Eatin’ Big Time - Tyler Childers](https://music.apple.com/album/eatin-big-time/1818393806?i=1818393826)
+The swagger on this one. The way he leans into the vocal delivery like he almost can’t contain himself. A *rollicking* track.
+
 ### [Leave You - Vulfmon & Jackie Evans](https://music.apple.com/album/leave-you/6769488203?i=6769488508)
 Epic mind-blowing piano. And ridiculous vocals to match.
 
