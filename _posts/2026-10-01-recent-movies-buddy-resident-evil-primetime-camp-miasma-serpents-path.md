@@ -23,6 +23,7 @@ posters:
 description: Buddy, Primetime, Resident Evil, Teenage Sex and Death at Camp Miasma, and Serpent’s Path
 author: Tommy Twardzik
 tags: [film, entertainment]
+pinned: true
 ---
 
 ### Resident Evil (2026)
