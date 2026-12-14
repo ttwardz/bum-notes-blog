@@ -75,11 +75,7 @@ tags: [music]
 1\. **Starburster - Fontaines D.C.** - energy wayyy on a different level on this one. Seeing this live was fav concert moment of 2024.
 
 
-<div>
-<br>
 <iframe allow="autoplay *; encrypted-media *;" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/playlist/best-of-2024/pl.u-LgrjckXXmJ4"></iframe>
-<br>
-</div>
 
 
 🎵

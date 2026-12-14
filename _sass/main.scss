@@ -696,6 +696,12 @@ th {
   margin-bottom: var(--space-s);
 }
 
+/* Embeds (YouTube, Apple Music, etc.) get their own line and paragraph spacing */
+.post-content iframe {
+  display: block;
+  margin-block: var(--space-m);
+}
+
 /* Responsive video container */
 .video-container {
   position: relative;
@@ -711,6 +717,7 @@ th {
   left: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
 }
 
 /* Journal post styles */
