@@ -6,14 +6,15 @@ layout: default
   
   <!-- Tag filter buttons -->
   <div class="tag-filter">
-    <button class="filter-btn active" data-tag="all">All Posts</button>
-    <!-- Leading "-" means "posts WITHOUT this tag": full posts only, no journal entries -->
-    <button class="filter-btn" data-tag="-journal">Posts</button>
-    <button class="filter-btn" data-tag="journal">Journal</button>
+    <!-- Type: exactly one is active. Leading "-" means "posts WITHOUT this tag". -->
+    <button class="filter-btn type-btn active" data-tag="all">All Posts</button>
+    <button class="filter-btn type-btn" data-tag="-journal">Posts</button>
+    <button class="filter-btn type-btn" data-tag="journal">Journal</button>
+    <!-- Topic: zero or one is active; combines with the type above. -->
     {% assign all_tags = site.posts | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
     {% for tag in all_tags %}
       {% if tag != blank and tag != 'journal' %}
-        <button class="filter-btn" data-tag="{{ tag | slugify }}">{{ tag }}</button>
+        <button class="filter-btn topic-btn" data-tag="{{ tag | slugify }}">{{ tag }}</button>
       {% endif %}
     {% endfor %}
   </div>
@@ -69,76 +70,94 @@ layout: default
       </article>
     {% endfor %}
   </div>
+
+  <p class="archive-empty" hidden>No posts</p>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  const filterButtons = document.querySelectorAll('.filter-btn');
+  const typeButtons = document.querySelectorAll('.type-btn');
+  const topicButtons = document.querySelectorAll('.topic-btn');
   const posts = document.querySelectorAll('.archive-item');
   const years = document.querySelectorAll('.archive-year');
-  
-  // Check for URL hash to auto-filter
-  const urlHash = window.location.hash.substring(1);
-  if (urlHash) {
-    filterPosts(urlHash);
-    document.querySelector(`[data-tag="${urlHash}"]`)?.classList.add('active');
-    document.querySelector('[data-tag="all"]')?.classList.remove('active');
-  }
-  
-  filterButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      const tag = this.getAttribute('data-tag');
-      
-      // Update active button
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      this.classList.add('active');
-      
-      // Update URL hash
-      window.location.hash = tag === 'all' ? '' : tag;
-      
-      filterPosts(tag);
-    });
-  });
-  
-  // Handle clicking on tag spans
-  document.querySelectorAll('.filter-tag').forEach(tag => {
-    tag.addEventListener('click', function() {
-      const tagName = this.getAttribute('data-tag');
-      filterPosts(tagName);
-      
-      // Update active button
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      document.querySelector(`[data-tag="${tagName}"]`)?.classList.add('active');
-      
-      // Update URL hash
-      window.location.hash = tagName;
-    });
-  });
-  
-  function filterPosts(tag) {
-    let visibleYears = new Set();
-    
-    // A leading "-" negates the filter: show posts that DON'T have the tag
-    const negate = tag.startsWith('-');
-    const name = negate ? tag.slice(1) : tag;
+  const emptyMessage = document.querySelector('.archive-empty');
 
+  // Filter state: one type ('all', 'journal' or '-journal') AND at most one topic tag.
+  let type = 'all';
+  let topic = null;
+
+  const isType = value => ['all', 'journal', '-journal'].includes(value);
+
+  // Matches one filter value against a post's tags; a leading "-" negates it.
+  function matches(postTags, value) {
+    if (!value || value === 'all') return true;
+    return value.startsWith('-') ? !postTags.includes(value.slice(1)) : postTags.includes(value);
+  }
+
+  // URL hash holds both parts, e.g. #journal+money, #-journal+music, #music, #journal.
+  function readHash() {
+    type = 'all';
+    topic = null;
+    const hash = decodeURIComponent(window.location.hash.substring(1));
+    hash.split('+').filter(Boolean).forEach(part => {
+      if (isType(part)) type = part;
+      else topic = part;
+    });
+  }
+
+  function writeHash() {
+    const parts = [];
+    if (type !== 'all') parts.push(type);
+    if (topic) parts.push(topic);
+    const hash = parts.join('+');
+    history.replaceState(null, '', hash ? '#' + hash : window.location.pathname + window.location.search);
+  }
+
+  function render() {
+    typeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tag === type));
+    topicButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tag === topic));
+
+    const visibleYears = new Set();
     posts.forEach(post => {
       const postTags = post.getAttribute('data-tags').split(' ');
-      const hasTag = postTags.includes(name);
-      if (tag === 'all' || (negate ? !hasTag : hasTag)) {
-        post.style.display = 'flex';
-        // Track which years should be visible
-        visibleYears.add(post.dataset.year);
-      } else {
-        post.style.display = 'none';
-      }
+      const show = matches(postTags, type) && matches(postTags, topic);
+      post.style.display = show ? 'flex' : 'none';
+      if (show) visibleYears.add(post.dataset.year);
     });
-    
-    // Show/hide year headers
+
     years.forEach(yearHeader => {
       const year = yearHeader.textContent.trim();
       yearHeader.style.display = visibleYears.has(year) ? 'block' : 'none';
     });
+
+    emptyMessage.hidden = visibleYears.size > 0;
   }
+
+  typeButtons.forEach(btn => btn.addEventListener('click', () => {
+    type = btn.dataset.tag;
+    writeHash();
+    render();
+  }));
+
+  // Clicking the active topic again clears it.
+  topicButtons.forEach(btn => btn.addEventListener('click', () => {
+    topic = topic === btn.dataset.tag ? null : btn.dataset.tag;
+    writeHash();
+    render();
+  }));
+
+  // Tag labels on posts set the topic (or the type, for "journal") and keep the other part.
+  document.querySelectorAll('.filter-tag').forEach(label => label.addEventListener('click', () => {
+    const value = label.dataset.tag;
+    if (isType(value)) type = value;
+    else topic = value;
+    writeHash();
+    render();
+  }));
+
+  window.addEventListener('hashchange', () => { readHash(); render(); });
+
+  readHash();
+  render();
 });
 </script>
