@@ -7,9 +7,12 @@ layout: default
   <!-- Tag filter buttons -->
   <div class="tag-filter">
     <button class="filter-btn active" data-tag="all">All Posts</button>
+    <!-- Leading "-" means "posts WITHOUT this tag": full posts only, no journal entries -->
+    <button class="filter-btn" data-tag="-journal">Posts</button>
+    <button class="filter-btn" data-tag="journal">Journal</button>
     {% assign all_tags = site.posts | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
     {% for tag in all_tags %}
-      {% if tag != blank %}
+      {% if tag != blank and tag != 'journal' %}
         <button class="filter-btn" data-tag="{{ tag | slugify }}">{{ tag }}</button>
       {% endif %}
     {% endfor %}
@@ -24,7 +27,7 @@ layout: default
         <h2 class="archive-year year-{{ year }}">{{ year }}</h2>
       {% endif %}
       
-      <article class="archive-item {% if post.layout == 'journal' %}archive-journal{% endif %}" data-tags="{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}">
+      <article class="archive-item {% if post.layout == 'journal' %}archive-journal{% endif %}" data-year="{{ currentYear }}" data-tags="{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}">
         <div class="post-type-date">
           <span class="post-type">
             {% if post.layout == 'journal' %}Journal{% else %}Post{% endif %}
@@ -115,13 +118,17 @@ document.addEventListener('DOMContentLoaded', function() {
   function filterPosts(tag) {
     let visibleYears = new Set();
     
+    // A leading "-" negates the filter: show posts that DON'T have the tag
+    const negate = tag.startsWith('-');
+    const name = negate ? tag.slice(1) : tag;
+
     posts.forEach(post => {
       const postTags = post.getAttribute('data-tags').split(' ');
-      if (tag === 'all' || postTags.includes(tag)) {
+      const hasTag = postTags.includes(name);
+      if (tag === 'all' || (negate ? !hasTag : hasTag)) {
         post.style.display = 'flex';
         // Track which years should be visible
-        const year = post.querySelector('.post-date').textContent.match(/\d{4}/);
-        if (year) visibleYears.add(year[0]);
+        visibleYears.add(post.dataset.year);
       } else {
         post.style.display = 'none';
       }
