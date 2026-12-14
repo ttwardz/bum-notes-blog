@@ -23,14 +23,16 @@ tags: [music]
 
 ## Highlights
 
-### [Heavy Metal - Madi Diaz (feat. Lucy Dacus) (UN-unplugged)](https://music.apple.com/album/heavy-metal-feat-lucy-dacus-un-unplugged/6781282698?i=6781282721)
+### [Lollipop (Ode to Jim) - Alvvays](https://music.apple.com/album/lollipop-ode-to-jim/1651326694?i=1651326796)
 
+Where has this song been for the last nine years of my life?
+
+See also: [Plimsoll Punks](https://music.apple.com/album/plimsoll-punks/1651326694?i=1651326699)
+
+<!-- ### [Heavy Metal - Madi Diaz (feat. Lucy Dacus) (UN-unplugged)](https://music.apple.com/album/heavy-metal-feat-lucy-dacus-un-unplugged/6781282698?i=6781282721) -->
 
 ### [Eatin’ Big Time - Tyler Childers](https://music.apple.com/album/eatin-big-time/1818393806?i=1818393826)
 The swagger on this one. The way he leans into the vocal delivery like he almost can’t contain himself. A *rollicking* track.
-
-### [Leave You - Vulfmon & Jackie Evans](https://music.apple.com/album/leave-you/6769488203?i=6769488508)
-Epic mind-blowing piano. And ridiculous vocals to match.
 
 ### [Squish - Gretel](https://music.apple.com/album/squish/1868663143?i=1868663146)
 Oh the way this song bursts open after the first verse and then builds and builds. It fills me with energy and joy and longing like a deep breath of summer air leaves you thrilled and wanting more.
