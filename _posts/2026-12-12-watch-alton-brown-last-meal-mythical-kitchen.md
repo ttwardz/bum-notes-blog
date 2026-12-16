@@ -8,9 +8,11 @@ author: Tommy Twardzik
 tags: [food, entertainment]
 ---
 
+> “You haven’t truly experienced something until you’ve reflected upon it.”
+
 This is up there with the best episodes of food TV I’ve ever seen, and it's not even on TV.
 
-"[Alton Brown Eats His Last Meal][vid]{:target="_blank"}”
+“[Alton Brown Eats His Last Meal][vid]{:target="_blank"}”
 
 Josh and Alton discuss caviar, martinis, wine, octopodes, family, ambition, rapacity, carnivorousness, and more.
 
